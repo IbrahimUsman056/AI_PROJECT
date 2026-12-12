@@ -9,31 +9,19 @@ Loads:
 Run again at any time: the schema is dropped and recreated first.
 """
 import json
-import os
 import sys
 from pathlib import Path
 
 import pandas as pd
 from dotenv import load_dotenv
-from sqlalchemy import URL, create_engine, text
+from sqlalchemy import text
+from backend.db import engine
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.append(str(ROOT / "ml"))
 from config import CLEAN_CSV, MODELS_DIR, read_csv_safe, risk_level  # noqa: E402
 
 load_dotenv(ROOT / ".env")
-
-
-def get_engine():
-    url = URL.create(
-        "mssql+pymssql",
-        username=os.getenv("DB_USER"),
-        password=os.getenv("DB_PASSWORD"),
-        host=os.getenv("DB_SERVER"),
-        port=int(os.getenv("DB_PORT", "1433")),
-        database=os.getenv("DB_NAME"),
-    )
-    return create_engine(url)
 
 
 def run_schema(conn):
@@ -47,7 +35,14 @@ def run_schema(conn):
 
 def load_students(conn):
     df = read_csv_safe(CLEAN_CSV)
-    df.to_sql("Students", conn, if_exists="append", index=False)
+    df.to_sql(
+        "Students",
+        conn,
+        if_exists="append",
+        index=False,
+        method="multi",
+        chunksize=90
+    )
     print(f"Students loaded: {len(df)}")
 
 
@@ -56,7 +51,14 @@ def load_predictions(conn):
     df["risk_level"] = df["risk_probability"].apply(risk_level)
     df = df[["student_id", "model_name", "risk_probability",
              "predicted_at_risk", "risk_level"]]
-    df.to_sql("Predictions", conn, if_exists="append", index=False)
+    df.to_sql(
+        "Predictions",
+        conn,
+        if_exists="append",
+        index=False,
+        method="multi",
+        chunksize=400
+    )
     print(f"Predictions loaded: {len(df)}")
     print(df["risk_level"].value_counts().to_string())
 
@@ -82,7 +84,14 @@ def load_model_metrics(conn):
             "confusion_matrix_json": json.dumps(r["confusion_matrix"]),
             "best_params_json": json.dumps(r["best_params"]),
         })
-    pd.DataFrame(rows).to_sql("ModelMetrics", conn, if_exists="append", index=False)
+    pd.DataFrame(rows).to_sql(
+        "ModelMetrics",
+        conn,
+        if_exists="append",
+        index=False,
+        method="multi",
+        chunksize=100
+    )
     print(f"ModelMetrics loaded: {len(rows)}")
 
 
@@ -93,7 +102,7 @@ def verify(conn):
         print(f"{table}: {count} rows")
     rows = conn.execute(text("""
         SELECT s.department, COUNT(*) AS students,
-               ROUND(AVG(CAST(p.predicted_at_risk AS FLOAT)) * 100, 1) AS predicted_risk_pct
+               ROUND(AVG(CAST(p.predicted_at_risk AS DECIMAL(10,4))) * 100, 1) AS predicted_risk_pct
         FROM Students s JOIN Predictions p ON p.student_id = s.student_id
         GROUP BY s.department ORDER BY s.department
     """)).fetchall()
@@ -103,7 +112,6 @@ def verify(conn):
 
 
 def main():
-    engine = get_engine()
     with engine.begin() as conn:      # one transaction: all or nothing
         run_schema(conn)
         load_students(conn)

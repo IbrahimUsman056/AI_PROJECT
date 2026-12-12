@@ -6,5 +6,5 @@ joblib
 fastapi
 uvicorn[standard]
 sqlalchemy
-pymssql
 python-dotenv
+pymysql
