@@ -296,6 +296,15 @@ def main():
     predictions.to_csv(MODELS_DIR / "predictions.csv", index=False)
     joblib.dump(final_model, MODELS_DIR / "best_model.joblib")
 
+    # ---- Logistic Regression coefficients (for explanations on the website)
+    lr_final = (final_model if best_name == "Logistic Regression"
+                else clone(fitted["Logistic Regression"]).fit(X, y))
+    lr_names = lr_final.named_steps["prep"].get_feature_names_out()
+    lr_coef = lr_final.named_steps["model"].coef_[0]
+    logistic_coefficients = sorted(
+        ({"feature": str(n), "coefficient": float(c)} for n, c in zip(lr_names, lr_coef)),
+        key=lambda item: abs(item["coefficient"]), reverse=True)
+    
     metrics = {
         "best_model": best_name,
         "selection_metric": "10-fold CV F1 (At Risk class)",
@@ -309,6 +318,7 @@ def main():
             "decision_tree": top_importances(dt),
         },
         "ablation": ablation,
+        "logistic_coefficients": logistic_coefficients,
     }
     (MODELS_DIR / "metrics.json").write_text(json.dumps(py(metrics), indent=2), encoding="utf-8")
 

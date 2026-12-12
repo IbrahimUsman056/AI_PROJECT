@@ -89,3 +89,14 @@ NA_MARKERS = ["", "NA", "N/A", "NaN", "nan", "null", "NULL"]
 def read_csv_safe(path):
     """Read a CSV without pandas turning the category 'None' into a missing value."""
     return pd.read_csv(path, keep_default_na=False, na_values=NA_MARKERS)
+
+# ---------- Risk levels (used by the database loader and the API) ----------
+RISK_BANDS = [(0.40, "Low"), (0.60, "Medium")]   # <0.40 Low, <0.60 Medium, else High
+
+
+def risk_level(probability):
+    """Convert a risk probability (0-1) into Low / Medium / High."""
+    for upper, name in RISK_BANDS:
+        if probability < upper:
+            return name
+    return "High"

@@ -346,5 +346,91 @@
         "std": 0.006096661187525207
       }
     }
-  }
+  },
+  "logistic_coefficients": [
+    {
+      "feature": "assignments_avg",
+      "coefficient": -0.6652833456440816
+    },
+    {
+      "feature": "midterm_score",
+      "coefficient": -0.6429459777636165
+    },
+    {
+      "feature": "quizzes_avg",
+      "coefficient": -0.39058424390102486
+    },
+    {
+      "feature": "participation_score",
+      "coefficient": -0.3725089485383483
+    },
+    {
+      "feature": "department_Business",
+      "coefficient": -0.09423080262141943
+    },
+    {
+      "feature": "internet_access_Yes",
+      "coefficient": -0.06086910476930706
+    },
+    {
+      "feature": "department_Mathematics",
+      "coefficient": 0.04140333834850713
+    },
+    {
+      "feature": "department_Engineering",
+      "coefficient": 0.03998945196290059
+    },
+    {
+      "feature": "study_hours_per_week",
+      "coefficient": -0.03608696977285724
+    },
+    {
+      "feature": "family_income",
+      "coefficient": -0.028267774880699578
+    },
+    {
+      "feature": "internet_access_No",
+      "coefficient": 0.02721184212712523
+    },
+    {
+      "feature": "extracurricular_No",
+      "coefficient": -0.025693615523084645
+    },
+    {
+      "feature": "department_CS",
+      "coefficient": -0.020819250332169824
+    },
+    {
+      "feature": "attendance",
+      "coefficient": 0.01890603155809567
+    },
+    {
+      "feature": "gender_Female",
+      "coefficient": -0.018438094484965726
+    },
+    {
+      "feature": "parent_education",
+      "coefficient": 0.018419813357157935
+    },
+    {
+      "feature": "stress_level",
+      "coefficient": -0.018355421631617498
+    },
+    {
+      "feature": "gender_Male",
+      "coefficient": -0.0152191681572161
+    },
+    {
+      "feature": "extracurricular_Yes",
+      "coefficient": -0.007963647119097188
+    },
+    {
+      "feature": "age",
+      "coefficient": 0.007060207213643372
+    },
+    {
+      "feature": "sleep_hours",
+      "coefficient": 0.00404801699372406
+    }
+  ]
 }
