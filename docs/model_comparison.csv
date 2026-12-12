@@ -1,0 +1,5 @@
+model,cv_accuracy,cv_precision,cv_recall,cv_f1,cv_f1_std,cv_roc_auc,test_accuracy,test_precision,test_recall,test_f1,test_roc_auc
+Decision Tree,0.662,0.578,0.6524,0.6113,0.0306,0.7194,0.661,0.5732,0.6618,0.6143,0.7178
+Random Forest,0.6748,0.5933,0.6499,0.6199,0.024,0.7388,0.684,0.6,0.6765,0.6359,0.7448
+Naive Bayes,0.6882,0.6513,0.5064,0.5693,0.0339,0.7441,0.688,0.6558,0.4951,0.5642,0.75
+Logistic Regression,0.684,0.5999,0.6818,0.6378,0.018,0.7475,0.681,0.5969,0.6716,0.6321,0.7564

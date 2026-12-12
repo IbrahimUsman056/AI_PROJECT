@@ -1,0 +1,38 @@
+Loaded raw data: 5000 rows, 23 columns
+Duplicate student IDs removed: 0
+Rows removed because grade was missing: 0
+
+=== Shape ===
+5000 rows, 21 columns
+
+=== Missing values per column ===
+No missing values
+
+=== Category values (must match config.py) ===
+gender: ['Female', 'Male']
+department: ['Business', 'CS', 'Engineering', 'Mathematics']
+extracurricular: ['No', 'Yes']
+internet_access: ['No', 'Yes']
+parent_education: ["Bachelor's", 'High School', "Master's", 'None', 'PhD']
+family_income: ['High', 'Low', 'Medium']
+grade: ['A', 'B', 'C', 'D', 'F']
+
+=== Out-of-range values ===
+age: 0 values outside 15-60
+attendance: 0 values outside 0-100
+midterm_score: 0 values outside 0-100
+final_score: 0 values outside 0-100
+assignments_avg: 0 values outside 0-100
+quizzes_avg: 0 values outside 0-100
+participation_score: 0 values outside 0-100
+projects_score: 0 values outside 0-100
+total_score: 0 values outside 0-100
+study_hours_per_week: 0 values outside 0-100
+stress_level: 0 values outside 1-10
+sleep_hours: 0 values outside 0-24
+
+=== Target balance ===
+Not At Risk (0): 2961 (59.2%)
+At Risk (1): 2039 (40.8%)
+
+Clean data saved to D:\SEMESTER 5\Artificial Intelligence\AI_PROJECT\data\students_clean.csv

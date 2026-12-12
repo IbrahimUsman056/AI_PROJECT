@@ -1,0 +1,92 @@
+Decision Tree rules (class 0 = Not At Risk, class 1 = At Risk)
+parent_education encoding: ['None', 'High School', "Bachelor's", "Master's", 'PhD'] -> 0..4
+family_income encoding: ['Low', 'Medium', 'High'] -> 0..2
+
+|--- assignments_avg <= 71.08
+|   |--- midterm_score <= 65.22
+|   |   |--- quizzes_avg <= 62.51
+|   |   |   |--- participation_score <= 30.00
+|   |   |   |   |--- class: 1
+|   |   |   |--- participation_score >  30.00
+|   |   |   |   |--- attendance <= 76.76
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- attendance >  76.76
+|   |   |   |   |   |--- class: 1
+|   |   |--- quizzes_avg >  62.51
+|   |   |   |--- participation_score <= 42.70
+|   |   |   |   |--- midterm_score <= 47.01
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- midterm_score >  47.01
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |--- participation_score >  42.70
+|   |   |   |   |--- quizzes_avg <= 85.93
+|   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |--- quizzes_avg >  85.93
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |--- midterm_score >  65.22
+|   |   |--- participation_score <= 60.15
+|   |   |   |--- quizzes_avg <= 84.24
+|   |   |   |   |--- midterm_score <= 83.44
+|   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |--- midterm_score >  83.44
+|   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |--- quizzes_avg >  84.24
+|   |   |   |   |--- study_hours_per_week <= 19.45
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |--- study_hours_per_week >  19.45
+|   |   |   |   |   |--- class: 0
+|   |   |--- participation_score >  60.15
+|   |   |   |--- midterm_score <= 83.92
+|   |   |   |   |--- parent_education <= 1.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- parent_education >  1.50
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |--- midterm_score >  83.92
+|   |   |   |   |--- study_hours_per_week <= 16.15
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |--- study_hours_per_week >  16.15
+|   |   |   |   |   |--- truncated branch of depth 2
+|--- assignments_avg >  71.08
+|   |--- midterm_score <= 82.72
+|   |   |--- assignments_avg <= 88.60
+|   |   |   |--- quizzes_avg <= 68.90
+|   |   |   |   |--- participation_score <= 72.55
+|   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |--- participation_score >  72.55
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |--- quizzes_avg >  68.90
+|   |   |   |   |--- midterm_score <= 56.89
+|   |   |   |   |   |--- truncated branch of depth 3
+|   |   |   |   |--- midterm_score >  56.89
+|   |   |   |   |   |--- truncated branch of depth 4
+|   |   |--- assignments_avg >  88.60
+|   |   |   |--- quizzes_avg <= 60.20
+|   |   |   |   |--- participation_score <= 51.40
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- participation_score >  51.40
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- quizzes_avg >  60.20
+|   |   |   |   |--- participation_score <= 64.20
+|   |   |   |   |   |--- truncated branch of depth 4
+|   |   |   |   |--- participation_score >  64.20
+|   |   |   |   |   |--- truncated branch of depth 3
+|   |--- midterm_score >  82.72
+|   |   |--- quizzes_avg <= 83.61
+|   |   |   |--- participation_score <= 30.75
+|   |   |   |   |--- attendance <= 72.40
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- attendance >  72.40
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- participation_score >  30.75
+|   |   |   |   |--- assignments_avg <= 86.53
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |   |   |--- assignments_avg >  86.53
+|   |   |   |   |   |--- truncated branch of depth 2
+|   |   |--- quizzes_avg >  83.61
+|   |   |   |--- gender_Male <= 0.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- gender_Male >  0.50
+|   |   |   |   |--- assignments_avg <= 83.83
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- assignments_avg >  83.83
+|   |   |   |   |   |--- class: 0

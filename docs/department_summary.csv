@@ -1,0 +1,5 @@
+department,students,at_risk_rate,avg_attendance,avg_midterm,avg_participation,avg_study_hours,avg_stress,avg_sleep,avg_total
+Business,1264,38.84,75.76,70.66,49.3,17.52,5.44,6.53,71.92
+CS,1239,41.24,74.75,70.21,48.19,17.22,5.59,6.48,71.43
+Engineering,1274,41.68,75.46,70.84,50.71,17.76,5.48,6.52,71.69
+Mathematics,1223,41.37,75.45,71.1,51.67,17.58,5.52,6.53,71.55
